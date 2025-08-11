@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UNIAGRARIA – Ing. Mecatrónica – Electrónica Digital – Sesión 2 y 3</title>
+<style>
+  :root{
+    --verde:#2e7d32;--verde-osc:#1b5e20;--amarillo:#fff59d;--borde:#fbc02d;--bg:#f9fbe7;
+  }
+  html,body{height:100%;margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#222;overflow:hidden}
+  header{display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;padding:8px 12px}
+  header img{height:42px}
+  header .tit{line-height:1.2;font-size:14px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:3px solid var(--verde);}
+  .topbar .pager{font-weight:bold;color:var(--verde)}
+  .btn{background:var(--verde);color:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer}
+  .btn:hover{background:var(--verde-osc)}
+  .slides{height:calc(100% - 118px); /* header + topbar heights approx */
+          position:relative}
+  .slide{position:absolute;inset:0;display:none;padding:22px 32px;overflow:auto}
+  .slide.active{display:block}
+  h2{color:var(--verde);margin-top:0}
+  .highlight{background:var(--amarillo);border-left:6px solid var(--borde);padding:10px;margin:16px 0}
+  .examplelist{
+    margin: 5px 0 0 0;
+    padding-left: 20px;
+  }
+  .examplelist{
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+  
+  .image{display:block;margin:12px auto;max-width:90%;border:3px solid var(--verde);border-radius:8px}
+  table{border-collapse:collapse;width:90%;margin:10px auto}
+  th,td{border:1px solid var(--verde);padding:8px;text-align:center}
+  th{background:#a5d6a7}
+  .botnav{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- PON este archivo PNG junto al HTML -->
+  <img src="img/UA.jpg" alt="UNIAGRARIA">
+  <div class="tit">
+    <div><strong>UNIAGRARIA – INGENIERÍA MECATRÓNICA</strong></div>
+    <div><strong>ELECTRÓNICA DIGITAL — SESIÓN 2 y 3</strong></div>
+  </div>
+</header>
+
+<div class="topbar">
+  <div>
+    <button class="btn" id="prevTop">◀ Anterior</button>
+    <button class="btn" id="nextTop">Siguiente ▶</button>
+  </div>
+  <div class="pager" id="pager">Slide 1/7</div>
+</div>
+
+<div class="slides" id="slides">
+  <!-- 1 -->
+  <section class="slide active">
+    <h2>Introducción a los Sistemas Digitales</h2>
+    <div class="highlight">Breve charla sobre la importancia de los sistemas digitales en la vida moderna.</div>
+    <p><strong>Pregunta detonante:</strong> ¿Qué dispositivos usan ustedes que sean digitales?</p>
+    <img src="img/DDigitales.jpg" alt="" class="image">
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <h2>Concepto y Definición</h2>
+    <p>Un <strong> Sistema Digital </strong> procesa información representada por valores discretos (niveles lógicos 0 y 1), permitiendo un manejo preciso y confiable de datos.</p>
+    <div class="highlight">
+      <p> <strong>Ejemplos:</strong></p>
+      <ul class="examplelist">
+        <li><strong>Computadoras:</strong>Procesamiento y Almacenamiento de Informacion Digital.</li>
+        <li><strong>Microcontroladores:</strong>Control y Automatizacion de Sistemas.</li>
+        <li><strong>Relojes digitales:</strong>Medicion y Muestra del tiempo de forma precisa.</li>
+      </ul>
+    </div>
+    <img src="img/DDigitales2.jpg" alt="" class="image">
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <h2>Diferencia con Sistemas Analógicos</h2>
+    <table>
+      <tr><th>Aspecto</th><th>Digital</th><th>Analógico</th></tr>
+      <tr><td><strong>Señal</strong></td><td>Discreta (0 y 1).</td><td>Continua.</td></tr>
+      <tr><td><strong>Precisión</strong></td><td>Alta (depende de bits).</td><td>Limitada por ruido.</td></tr>
+      <tr><td><strong>Procesamiento<trong></td><td>Procesamiento con operaciones lógicas y matemáticas sobre datos.</td><td>Manipulación directa de señal física.</td></tr>
+      <tr><td><strong>Representación</strong></td><td>Valores binarios o pulsos.</td><td>Ondas suaves y continuas.</td></tr>
+      <tr><td><strong>Valores</strong></td><td>Cuenta con valores limitados, su precisión varia según su resolución.</td><td>Cuenta con valores infinitos ya que tiene en cuenta cada detalle.</td></tr>
+      <tr><td><strong>Ejemplos</strong></td><td>PC, smartphones.</td><td>Radio AM/FM, termómetro de mercurio.</td></tr>
+    </table>
+    <img src="img/DDigitales3.jpg" alt="" class="image">
+  </section>
+
+  <!-- 4 -->
+   <section class="slide">
+    <h2>Partes de un Sistema Digital</h2>
+    <table>
+      <tr><th>Entrada</th><th>Procesamiento</th><th>Salida</th></tr>
+      <tr><td>Teclado</td><td>Micropocesadores</td><td>Pantalla</td></tr>
+      <tr><td>Sensores</td><td>Logica Digital</td><td>Actuadores</td></tr>
+      <tr><td>Micrófono</td><td>Microcontrolador</td></td><td>Sonido</td></tr>
+      <tr><td>Galga Extensiométrica</td><td>Amplificador y Microcontrolador</td></td><td>Pantalla</td></tr>
+
+    </table>
+    <div class="highlight" style="margin-left: 65px; margin-right: 60px;">
+      <li style= "margin-left: 65px; margin-right: 30px;" > Para los Sistemas Digitales 
+      que utilizan como entrada <strong> Sensores </strong> es importante conocer el <strong> Puente de Wheatstone </strong>, ya que las mediciones seran obtenidas de variaciones minimas de voltajes que seran procesados para obtener un resultado. </li>
+    </div>
+    <img src="img/DDigitales4.jpg" alt="" class="image">
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <h2>Características Principales</h2>
+    <div class="highlight">
+      <ul>
+        <li>Trabaja con señales binarias.</li>
+        <li>Más resistente al ruido.</li>
+        <li>Facilita almacenamiento y transmisión de datos.</li>  
+        <li>Compresión de Datos.</li>
+        <li>Compatibilidad con el Procesamiento matemático.</li>
+      </ul>
+    </div>
+    <img src="img/DDigitales5.jpg" alt="" class="image">
+  </section>
+
+  <!-- 6 -->  
+  <section class="slide">
+    <h2>Ventajas y Desventajas</h2>
+    <div class="highlight"> En Comparación con Sistemas Analógicos.</div>
+    <table>
+      <tr><th>Ventajas</th><th>Desvetajas</th>
+      <tr><td>Precisión y confiabilidad.</td><td>Requiere de conversión A/D para el mundo real.</td></tr>
+      <tr><td>Facilidad de Programación.</td><td>Genera mayor consumo energetico.</td></tr>
+      <tr><td>Con un mismo componente es posible realizar varias funciones.</td><td>El desarrollo de un sistema digital puede resultar mas costoso en diseño y programación.</td></tr>
+      <tr><td>Mayor Resistencia al ruido.</td><td>Perdida de detalles si la digitalización es de baja resolución.</td></tr>
+      <tr><td>Facilidad de Almacenamiento.</td><td>Complejidad del diseño Mayor.</td></tr>
+    </table>
+    <img src="img/DDigitales6.jpg" alt="" class="image">
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <h2>Actividad Práctica</h2>
+      <p>En Parejas, identificar:</p>
+      <div class="highlight">
+      <ul>
+         <li>Un sistema digital puro</li>
+          <li>Un sistema analógico puro</li>
+          <li>Un sistema mixto (digital + analógico)</li>
+      </ul>
+      </div>
+      <p>Exponer con justificación.</p>
+    <img src="img/Presentacion.jpg" alt="" class="image">
+  </section>
+</div>
+
+<div class="botnav">
+  <button class="btn" id="prevBot">◀ Anterior</button>
+  <button class="btn" id="nextBot">Siguiente ▶</button>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const pager = document.getElementById('pager');
+  let i = 0;
+
+  function show(k){
+    slides.forEach((s,idx)=>s.classList.toggle('active', idx===k));
+    pager.textContent = `Slide ${k+1}/${slides.length}`;
+  }
+  function next(){ i = (i+1)%slides.length; show(i); }
+  function prev(){ i = (i-1+slides.length)%slides.length; show(i); }
+
+  document.getElementById('nextTop').onclick = next;
+  document.getElementById('prevTop').onclick = prev;
+  document.getElementById('nextBot').onclick = next;
+  document.getElementById('prevBot').onclick = prev;
+
+  // teclado ← →
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft')  prev();
+  });
+
+  show(i);
+</script>
+</body>
+</html>
+
+
